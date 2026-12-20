@@ -1,6 +1,6 @@
 # k-science-special
 
-K1629 · 特殊函数 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1629 · 特殊函数 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K 特殊函数库：Lanczos 对数伽马 lnGamma、误差函数 erf 与零阶贝塞尔函数 J0，严格检查定义域。
 
@@ -11,7 +11,7 @@ K1629 · 特殊函数 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import science_special;`：
 
 ```sh
-k add kense-labs/k-science-special --version "^0.1.0"
+k add kense-labs/k-science-special --version "^0.1.1"
 k lock
 k audit
 ```
