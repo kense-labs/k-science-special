@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 特殊函数库：Lanczos 对数伽马 lnGamma、误差函数 erf 与零阶贝塞尔函数 J0，严格检查定义域。",
+  "domain": "函数编号 0..3 与输入定义域边界共 32 组状态。",
+  "mutant": [
+    "    if kind < 0 || kind > 2 {",
+    "    if kind < 0 || kind >= 2 {"
+  ]
+}
