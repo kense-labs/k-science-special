@@ -13,5 +13,14 @@ fn main() {
     let bad = science_special::special_value(1, 0.0);
     assert(!bad.ok && bad.rc == 2);
     assert(science_special::special_diagnostic(bad.rc) == "argument outside function domain");
+
+    let bad_k = science_special::special_value(9, 0.0);
+    assert(!bad_k.ok && bad_k.rc == 1);
+    assert(science_special::special_diagnostic(0) == "ok");
+    assert(science_special::special_diagnostic(1) == "unknown special function kind");
+    let bad_nf = science_special::special_value(0, exp(1000.0));
+    assert(!bad_nf.ok && bad_nf.rc == 2);
+    let bad_j = science_special::special_value(2, 11.0);
+    assert(!bad_j.ok && bad_j.rc == 2);
     print("E2E OK");
 }
