@@ -2,7 +2,7 @@ namespace science_special;
 
 import std;
 import math;
-import .internal.core;
+import .internal.science_special_core;
 
 struct SpecialResult {
     ok:    bool = false,
@@ -25,16 +25,16 @@ fn special_value(kind: i64, x: f64) -> SpecialResult {
         return SpecialResult { ok: false, rc: 2, .. };
     }
     if kind == 0 {
-        return SpecialResult { ok: true, rc: 0, value: core::erf_approx(x) };
+        return SpecialResult { ok: true, rc: 0, value: science_special_core::erf_approx(x) };
     }
     if kind == 1 {
         if x <= 0.0 {
             return SpecialResult { ok: false, rc: 2, .. };
         }
-        return SpecialResult { ok: true, rc: 0, value: core::lgamma_approx(x) };
+        return SpecialResult { ok: true, rc: 0, value: science_special_core::lgamma_approx(x) };
     }
     if abs(x) > 10.0 {
         return SpecialResult { ok: false, rc: 2, .. };
     }
-    return SpecialResult { ok: true, rc: 0, value: core::bessel_j0(x) };
+    return SpecialResult { ok: true, rc: 0, value: science_special_core::bessel_j0(x) };
 }
