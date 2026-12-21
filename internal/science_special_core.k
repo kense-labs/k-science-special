@@ -3,7 +3,7 @@ namespace science_special_core;
 import std;
 import math;
 
-fn erf_approx(x: f64) -> f64 {
+inline fn erf_approx(x: f64) -> f64 {
     let sign = if x < 0.0 { -1.0 } else { 1.0 };
     let ax = abs(x);
     let t = 1.0 / (1.0 + 0.3275911 * ax);
@@ -11,7 +11,7 @@ fn erf_approx(x: f64) -> f64 {
     return sign * y;
 }
 
-fn lgamma_approx(z_in: f64) -> f64 {
+inline fn lgamma_approx(z_in: f64) -> f64 {
     let p = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
     let z = z_in - 1.0;
     var x = p[0];
@@ -20,7 +20,7 @@ fn lgamma_approx(z_in: f64) -> f64 {
     return 0.5 * log(2.0 * 3.14159265358979323846) + (z + 0.5) * log(t) - t + log(x);
 }
 
-fn bessel_j0(x: f64) -> f64 {
+inline fn bessel_j0(x: f64) -> f64 {
     let xh2 = 0.25 * x * x;
     var term = 1.0;
     var sum = 1.0;

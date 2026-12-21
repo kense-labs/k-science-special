@@ -10,14 +10,14 @@ struct SpecialResult {
     value: f64  = 0.0,
 }
 
-fn special_diagnostic(rc: i64) -> const u8[:] {
+inline fn special_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unknown special function kind"; }
     return "argument outside function domain";
 }
 
 // kind: 0=erf(x), 1=lgamma(x) for x>0, 2=J0(x) for |x|<=10
-fn special_value(kind: i64, x: f64) -> SpecialResult {
+inline fn special_value(kind: i64, x: f64) -> SpecialResult {
     if kind < 0 || kind > 2 {
         return SpecialResult { ok: false, rc: 1, .. };
     }
